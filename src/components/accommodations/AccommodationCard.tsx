@@ -12,6 +12,7 @@ import { MapPin, Share2, Star, Users, Wifi, PawPrint } from "lucide-react"
 import { resolveAccommodationBadge } from "@/lib/accommodation-badges"
 import { useLanguage } from "@/contexts/LanguageContext"
 import { getSiteCopy } from "@/i18n/siteCopy"
+import { trackConsultaAlojamiento } from "@/lib/analytics"
 import { ANALYTICS_EVENT_TYPES, trackEvent } from "@/services/analytics"
 
 const premiumEase: [number, number, number, number] = [0.22, 1, 0.36, 1]
@@ -90,7 +91,15 @@ export function AccommodationCard({ variant, item, portadaFile, imageKitFolder, 
     <Link
       href={`/alojamientos/${slug}`}
       className="block w-full"
-      onClick={() => trackEvent(ANALYTICS_EVENT_TYPES.CLIC_ALOJAMIENTO, slug)}
+      onClick={() => {
+        trackEvent(ANALYTICS_EVENT_TYPES.CLIC_ALOJAMIENTO, slug)
+        trackConsultaAlojamiento({
+          alojamientoId: item.id,
+          alojamientoNombre: item.nombre,
+          localidad: item.localidad,
+          origen: "card",
+        })
+      }}
     >
       <motion.div
         variants={cardHoverVariants}

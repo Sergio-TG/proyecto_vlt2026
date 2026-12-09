@@ -2,6 +2,7 @@ export const ANALYTICS_EVENT_TYPES = {
   CLIC_ALOJAMIENTO: "clic_alojamiento",
   CLIC_CONTACTO: "clic_contacto",
   CLIC_RESERVA_TERMAS: "clic_reserva_termas",
+  CONSULTA_ALOJAMIENTO: "consulta_alojamiento",
   CONSULT_AGENCY: "consult_agency",
   DIRECT_PROVIDER: "direct_provider",
   PAGE_VIEW: "page_view",
