@@ -52,6 +52,7 @@ import {
 import type { DistribucionCamaItem, CancelacionPolicy } from "@/lib/supabase-queries"
 import type { ApprovedReview } from "@/lib/reviews"
 import type { ReviewStats } from "@/lib/review-stats"
+import { trackConsultaAlojamiento } from "@/lib/analytics"
 import { trackPageView } from "@/services/analytics"
 
 const AlojamientoDetailLocationMap = dynamic(
@@ -723,6 +724,14 @@ export function AccommodationDetailClient({
                         href={`https://wa.me/5493546525404?text=${encodeURIComponent(d.waTemplate(accommodation.nombre))}`}
                         target="_blank"
                         rel="noopener noreferrer"
+                        onClick={() =>
+                          trackConsultaAlojamiento({
+                            alojamientoId: accommodation.id,
+                            alojamientoNombre: accommodation.nombre,
+                            localidad: accommodation.localidad,
+                            origen: "ficha_detalle",
+                          })
+                        }
                       >
                         <MessageCircle className="w-6 h-6 mr-3" />
                         {d.ctaWhatsapp}

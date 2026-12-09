@@ -6,6 +6,7 @@ const ALLOWED_EVENT_TYPES = new Set([
   "clic_alojamiento",
   "clic_contacto",
   "clic_reserva_termas",
+  "consulta_alojamiento",
   "consult_agency",
   "direct_provider",
   "page_view",
@@ -17,6 +18,7 @@ const EVENT_TYPES_REQUIRING_TARGET = new Set([
   "service_interest",
   "consult_agency",
   "direct_provider",
+  "consulta_alojamiento",
 ])
 
 type TrackBody = {
